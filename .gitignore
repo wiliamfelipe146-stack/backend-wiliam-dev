@@ -1,6 +1,21 @@
+# Bloquear ambientes virtuais
 venv/
-__pycache__/
-*.pyc
-.env
+.venv/
+env/
+ENV/
+
+# Bloquear pastas do Node/React
 node_modules/
 dist/
+
+# Bloquear caches e arquivos locais do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.db
+*.sqlite3
+
+# Bloquear variáveis de ambiente
+.env
