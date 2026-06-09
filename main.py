@@ -10,6 +10,7 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
+
 app = FastAPI(title="Wiliam.dev - API com CRM e Dashboard")
 
 
@@ -17,7 +18,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://seu-portfolio-wiliam.vercel.app" # 🔒 Seu link futuro da Vercel
+        "https://seu-portfolio-wiliam.vercel.app"
+         "https://portfolio-wiliam-dev.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
