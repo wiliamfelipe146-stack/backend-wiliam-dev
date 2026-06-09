@@ -18,8 +18,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://seu-portfolio-wiliam.vercel.app"
-         "https://portfolio-wiliam-dev.vercel.app"
+        "https://portfolio-wiliam-dev.vercel.app"  # 🚨 Certifique-se de que não tem '/' no final!
     ],
     allow_credentials=True,
     allow_methods=["*"],
