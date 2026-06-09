@@ -10,16 +10,13 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
+# 🟢 CONFIGURAÇÃO CORRIGIDA: redirect_slashes=False impede erros de 'Not Found' por causa de barras '/' no final
+app = FastAPI(title="Wiliam.dev - API com CRM e Dashboard", redirect_slashes=False)
 
-app = FastAPI(title="Wiliam.dev - API com CRM e Dashboard")
-
-
+# 🟢 CORS CORRIGIDO: Liberado para qualquer origem ("*") para evitar bloqueios entre Vercel e Render
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "https://portfolio-wiliam-dev.vercel.app"  # 🚨 Certifique-se de que não tem '/' no final!
-    ],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -318,7 +315,7 @@ async def registrar_acesso():
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/dashboard/dados")
-async def obter_dados_dashboard():
+async def obtener_dados_dashboard():
     try:
         conn = sqlite3.connect(DB_NAME)
         cursor = conn.cursor()
@@ -341,7 +338,7 @@ async def obter_dados_dashboard():
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/config")
-async def obter_configuracoes():
+async def obtener_configuracoes():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     cursor.execute("SELECT chave, valor FROM site_config")
